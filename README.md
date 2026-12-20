@@ -95,7 +95,7 @@ python3 scripts/sync-mlbb-data.py
 
 The script reads the public MLBBDex hero and patch endpoints, detects the current patch, and regenerates `client/src/lib/hero-data.ts` when the snapshot changes. It also refreshes the bundled artwork in `client/public/heroes/`: each hero's icon and portrait are downloaded from MLBBDex, validated as WebP, written only when the bytes changed, and artwork for heroes no longer in the roster is removed. `hero-data.ts` references the local `/heroes/...` paths, never remote image URLs. If an artwork download fails, the existing local file is kept; the sync fails loudly if a hero would end up with no local artwork. It does not modify the curated matchup overrides.
 
-The repository also has an enabled daily Manus schedule at **02:00 Asia/Taipei**. The scheduled workflow runs the same sync, so new or changed hero artwork is downloaded into `client/public/heroes/` and committed with the catalog. It validates generated data before committing it and pushes the validated `main` branch to both the Manus remote and GitHub.
+A GitHub Actions workflow (`.github/workflows/sync-mlbb-data.yml`) runs the same sync daily at **02:00 Asia/Taipei** (18:00 UTC) and can also be started manually from the Actions tab. It downloads new or changed hero artwork into `client/public/heroes/`, validates that every referenced artwork file exists locally, and commits to `main` only when the catalog or artwork changed. Vercel then redeploys from that commit. No external scheduler is required.
 
 If synchronization or validation fails, the previous committed snapshot should remain the source of truth. Never force-push generated data over a newer remote commit.
 
