@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
-import { ChevronDown, ChevronRight, RotateCcw, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Moon, RotateCcw, Search, SlidersHorizontal, Sparkles, Sun, X } from "lucide-react";
 import { analyzeCounters, heroes, CURRENT_PATCH, type Hero, type Recommendation } from "@/lib/counter";
+import { useTheme } from "@/contexts/ThemeContext";
 
 function HeroTile({ hero, small = false }: { hero: Hero; small?: boolean }) {
   return (
-    <div className={`${small ? "h-9 w-9 text-[10px]" : "h-12 w-12 text-sm"} hero-tile shrink-0`} style={{ background: `linear-gradient(135deg, ${hero.color}, #182231 88%)` }}>
+    <div className={`${small ? "h-9 w-9 text-[10px]" : "h-12 w-12 text-sm"} hero-tile shrink-0`}>
       <span>{hero.initials}</span>
     </div>
   );
@@ -60,6 +61,7 @@ function RecommendationCard({ item, rank }: { item: Recommendation; rank: number
 }
 
 export default function Home() {
+  const { theme, toggleTheme } = useTheme();
   const [selectedIds, setSelectedIds] = useState<string[]>(["fanny", "atlas"]);
   const [query, setQuery] = useState("");
   const [analyzedIds, setAnalyzedIds] = useState<string[]>(["fanny", "atlas"]);
@@ -87,14 +89,14 @@ export default function Home() {
             <div className="brand-mark"><span>LR</span></div>
             <div><div className="brand-wordmark">LANE<span>READ</span></div><div className="brand-sub">MLBB DRAFT SCOUT</div></div>
           </div>
-          <div className="hidden items-center gap-5 text-xs font-bold uppercase tracking-[0.16em] text-[#84908b] sm:flex"><span>Mid lane</span><span className="h-1 w-1 rounded-full bg-[#c7f36b]" /><span>Patch {CURRENT_PATCH}</span></div>
+          <div className="flex items-center gap-3"><div className="hidden items-center gap-5 text-xs font-bold uppercase tracking-[0.16em] text-[#84908b] sm:flex"><span>Mid lane</span><span className="h-1 w-1 rounded-full bg-[#0a0a0a] dark:bg-[#f4f4f5]" /><span>Patch {CURRENT_PATCH}</span></div><button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button></div>
         </div>
       </header>
 
       <main className="mx-auto max-w-[1240px] px-5 pb-16 lg:px-8">
         <section className="hero-section">
           <div className="eyebrow"><span className="eyebrow-line" /> DRAFT PHASE / MID LANE</div>
-          <div className="mt-4 max-w-3xl"><h1>Read the enemy draft.<br /><span>Answer with the right mage.</span></h1><p className="hero-copy">Select the opposing heroes you can see, then get a ranked shortlist of mid-laners that solve the most problems.</p></div>
+          <div className="mt-4 max-w-3xl"><h1>Read the enemy draft.<br /><span>Answer with the right mid pick.</span></h1><p className="hero-copy">Select the opposing heroes you can see, then get a ranked shortlist of mid-laners that solve the most problems.</p></div>
         </section>
 
         <section className="draft-panel">
