@@ -95,7 +95,7 @@ python3 scripts/sync-mlbb-data.py
 
 The script reads the public MLBBDex hero and patch endpoints, detects the current patch, and regenerates `client/src/lib/hero-data.ts` when the snapshot changes. It also refreshes the bundled artwork in `client/public/heroes/`: each hero's icon and portrait are downloaded from MLBBDex, validated as WebP, written only when the bytes changed, and artwork for heroes no longer in the roster is removed. `hero-data.ts` references the local `/heroes/...` paths, never remote image URLs. If an artwork download fails, the existing local file is kept; the sync fails loudly if a hero would end up with no local artwork. It does not modify the curated matchup overrides.
 
-A GitHub Actions workflow (`.github/workflows/sync-mlbb-data.yml`) runs the same sync every two weeks (1st and 15th) at **02:00 Asia/Taipei** (18:00 UTC) and can also be started manually from the Actions tab. It downloads new or changed hero artwork into `client/public/heroes/`, validates that every referenced artwork file exists locally, and commits to `main` only when the catalog or artwork changed. Vercel then redeploys from that commit. No external scheduler is required.
+A GitHub Actions workflow (`.github/workflows/sync-mlbb-data.yml`) runs the same sync every two weeks (2nd and 16th) at **02:00 Asia/Taipei** (18:00 UTC on the 1st and 15th) and can also be started manually from the Actions tab. It downloads new or changed hero artwork into `client/public/heroes/`, validates that every referenced artwork file exists locally, and commits to `main` only when the catalog or artwork changed. Vercel then redeploys from that commit. No external scheduler is required.
 
 If synchronization or validation fails, the previous committed snapshot should remain the source of truth. Never force-push generated data over a newer remote commit.
 
@@ -113,16 +113,13 @@ Use these Vercel settings:
 
 A successful push to GitHub can trigger a new Vercel deployment when the repository is connected in Vercel.
 
-## Repository remotes
-
-The working project keeps two remotes:
+## Repository
 
 ```text
-github  https://github.com/mamuriclint/midcounter.git
-origin   Manus-managed project repository
+https://github.com/mamuriclint/midcounter.git
 ```
 
-Both remotes should remain on the same validated `main` commit.
+GitHub is the single source of truth. The biweekly GitHub Actions sync commits catalog and artwork updates to `main`, and Vercel deploys from `main`. No external platform or scheduler is involved.
 
 ## Attribution and license
 

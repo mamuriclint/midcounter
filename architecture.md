@@ -2,7 +2,7 @@
 
 ## Product architecture
 
-This is a static-first React/Vite web app. Hero data and recommendation rules live in typed client modules so draft analysis is instant, deterministic, and usable without login or a backend. The scoring function is isolated in `client/src/lib/counter.ts`, making it straightforward to replace curated rules with patch data later. The app exposes `/` as its only product route and keeps `/manus-routes.json` synchronized.
+This is a static-first React/Vite web app. Hero data and recommendation rules live in typed client modules so draft analysis is instant, deterministic, and usable without login or a backend. The scoring function is isolated in `client/src/lib/counter.ts`, making it straightforward to replace curated rules with patch data later. The app exposes `/` as its only product route.
 
 ## Design direction
 
