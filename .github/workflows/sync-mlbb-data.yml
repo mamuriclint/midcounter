@@ -1,0 +1,53 @@
+name: Sync MLBB data
+
+on:
+  schedule:
+    # Daily 02:00 Asia/Taipei (18:00 UTC)
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-mlbb-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync hero catalog and artwork from MLBBDex
+        run: python3 scripts/sync-mlbb-data.py
+
+      - name: Validate local artwork
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          data = pathlib.Path("client/src/lib/hero-data.ts").read_text()
+          paths = sorted(set(re.findall(r'"/heroes/([^"]+\.webp)"', data)))
+          missing = [p for p in paths if not (pathlib.Path("client/public/heroes") / p).exists()]
+          remote = re.findall(r'https://mlbbdex\.com/visuels/[^"]+', data)
+          if missing or remote or not paths:
+              print(f"missing={missing} remote={remote} paths={len(paths)}")
+              sys.exit(1)
+          print(f"OK: {len(paths)} local artwork files referenced and present")
+          PY
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add client/src/lib/hero-data.ts client/public/heroes
+          if git diff --cached --quiet; then
+            echo "No catalog or artwork changes."
+          else
+            git commit -m "Sync MLBB hero data and artwork"
+            git push
+          fi
