@@ -5,6 +5,8 @@ export type Hero = CuratedHero & {
   roles: string[];
   lanes: string[];
   release: string;
+  iconUrl: string | null;
+  portraitUrl: string | null;
   patchVersion: string;
   patchStatus: "New" | "Buffed" | "Nerfed" | "Adjusted" | "No change";
 };
@@ -52,6 +54,8 @@ function fromCatalog(catalog: (typeof catalogHeroes)[number], index: number): He
     roles: catalog.roles,
     lanes: catalog.lanes,
     release: catalog.release,
+    iconUrl: catalog.iconUrl,
+    portraitUrl: catalog.portraitUrl,
     patchVersion: catalog.patchVersion,
     patchStatus: catalog.patchStatus,
   };

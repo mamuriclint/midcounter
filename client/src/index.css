@@ -41,7 +41,9 @@ h2 { margin:0; color:var(--ink); font-size:1.35rem; font-weight:600; letter-spac
 .selected-row { display:flex; min-height:78px; align-items:center; gap:8px; padding:16px 28px; border-bottom:1px solid var(--line); overflow-x:auto; }
 .empty-selection { color:var(--g400); font-size:13px; }
 .selected-chip { display:flex; min-width:150px; align-items:center; gap:9px; padding:5px 8px 5px 5px; border:1px solid var(--g300); border-radius:8px; background:var(--g50); }
-.hero-tile { display:grid; place-items:center; border:1px solid var(--ink); border-radius:7px; color:var(--bg); background:var(--ink); font:500 10px 'DM Mono',monospace; letter-spacing:-.06em; box-shadow:none; }
+.hero-tile { position:relative; display:grid; place-items:center; overflow:hidden; border:1px solid var(--ink); border-radius:7px; color:var(--bg); background:var(--ink); font:500 10px 'DM Mono',monospace; letter-spacing:-.06em; box-shadow:none; }
+.hero-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero-tile span { position:relative; z-index:1; text-shadow:0 1px 3px rgba(0,0,0,.7); }
 .remove-button { display:grid; place-items:center; margin-left:auto; color:var(--g400); }
 .remove-button:hover { color:var(--ink); }
 .reset-button { display:flex; align-items:center; gap:6px; margin-left:auto; color:var(--g500); font:10px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; white-space:nowrap; }
