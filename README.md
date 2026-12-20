@@ -19,7 +19,7 @@ The interface follows the minimal Bryl design direction: monochrome surfaces, ha
 
 The checked-in catalog is a deterministic snapshot sourced from [MLBBDex](https://mlbbdex.com/). It currently contains 134 heroes and patch metadata for Mobile Legends: Bang Bang patch **2.2.38**.
 
-Hero artwork is loaded from MLBBDex's public visual assets. Curated matchup overrides remain separate from the generated catalog so data synchronization does not replace hand-tuned counter logic.
+Hero artwork is bundled locally in `client/public/heroes/` (icon and portrait per hero, served as `/heroes/<slug>-icon.webp`), so the app does not depend on remote image requests at runtime. Curated matchup overrides remain separate from the generated catalog so data synchronization does not replace hand-tuned counter logic.
 
 The app is a prototype snapshot. Its recommendations are explainable heuristics, not a live statistical win-rate model.
 
@@ -44,7 +44,8 @@ client/src/lib/hero-data.ts     Generated hero catalog and patch metadata
 client/src/lib/curated-seed.ts  Curated matchup and hero overrides
 client/src/lib/counter.test.ts  Recommendation and roster regression tests
 client/src/index.css             Bryl-inspired visual system and responsive styles
-scripts/sync-mlbb-data.py       MLBBDex catalog and patch synchronization script
+scripts/sync-mlbb-data.py       MLBBDex catalog, patch, and local artwork synchronization script
+client/public/heroes/           Bundled hero icons and portraits (refreshed by the sync script)
 ```
 
 ## Run locally
@@ -92,9 +93,9 @@ Run the deterministic synchronizer from the project root:
 python3 scripts/sync-mlbb-data.py
 ```
 
-The script reads the public MLBBDex hero and patch endpoints, detects the current patch, and regenerates `client/src/lib/hero-data.ts` when the snapshot changes. It does not modify the curated matchup overrides.
+The script reads the public MLBBDex hero and patch endpoints, detects the current patch, and regenerates `client/src/lib/hero-data.ts` when the snapshot changes. It also refreshes the bundled artwork in `client/public/heroes/`: each hero's icon and portrait are downloaded from MLBBDex, validated as WebP, written only when the bytes changed, and artwork for heroes no longer in the roster is removed. `hero-data.ts` references the local `/heroes/...` paths, never remote image URLs. If an artwork download fails, the existing local file is kept; the sync fails loudly if a hero would end up with no local artwork. It does not modify the curated matchup overrides.
 
-The repository also has an enabled daily Manus schedule at **02:00 Asia/Taipei**. The scheduled workflow validates generated data before committing it and pushes the validated `main` branch to both the Manus remote and GitHub.
+The repository also has an enabled daily Manus schedule at **02:00 Asia/Taipei**. The scheduled workflow runs the same sync, so new or changed hero artwork is downloaded into `client/public/heroes/` and committed with the catalog. It validates generated data before committing it and pushes the validated `main` branch to both the Manus remote and GitHub.
 
 If synchronization or validation fails, the previous committed snapshot should remain the source of truth. Never force-push generated data over a newer remote commit.
 
