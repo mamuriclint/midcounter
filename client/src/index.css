@@ -43,7 +43,7 @@ h2 { margin: 0; color: var(--ink); font-size: clamp(1.35rem, 3vw, 2rem); font-we
 .search-box { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border: 1px solid #e0e6de; border-radius: 8px; color: #89938b; background: #fbfcfa; }
 .search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; }
 .search-box input::placeholder { color: #a0aaa3; }
-.hero-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.hero-results { display: grid; max-height: 342px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 12px; padding-right: 4px; overflow-y: auto; }
 .hero-option { display: flex; min-width: 0; align-items: center; gap: 9px; padding: 7px; border: 1px solid transparent; border-radius: 8px; background: #f5f7f2; text-align: left; transition: border-color .16s, background .16s, transform .16s; }
 .hero-option:hover { border-color: #c7d99c; background: #fbfdf7; transform: translateY(-1px); }
 .hero-option--disabled { opacity: .52; }
@@ -66,6 +66,13 @@ h2 { margin: 0; color: var(--ink); font-size: clamp(1.35rem, 3vw, 2rem); font-we
 .rank-box { display: grid; width: 24px; height: 24px; flex-shrink: 0; place-items: center; border-radius: 5px; background: #f0f3ed; color: #87918a; font-family: 'DM Mono', monospace; font-size: 10px; }
 .recommendation-card--top .rank-box { background: var(--lime); color: var(--ink); }
 .best-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 4px 7px; background: var(--lime); color: #39452b; font-family: 'DM Mono', monospace; font-size: 8px; font-weight: 500; letter-spacing: .05em; }
+.patch-chip, .patch-status { display: inline-flex; align-items: center; border-radius: 4px; padding: 4px 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .04em; }
+.patch-chip { background: #f1f4ee; color: #87918a; }
+.patch-status { background: #fff2d9; color: #9a6f21; }
+.patch-status--new { background: #e6f5d4; color: #58832c; }
+.patch-status--buffed { background: #e6f5d4; color: #58832c; }
+.patch-status--nerfed { background: #ffe8e2; color: #aa5545; }
+.patch-status--adjusted { background: #e9eafa; color: #5d66a3; }
 .reason-pill { display: inline-flex; border-radius: 4px; padding: 6px 8px; background: #f2f5ef; color: #68746b; font-size: 11px; line-height: 1.25; }
 .details-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid #edf0eb; color: #87918a; font-family: 'DM Mono', monospace; font-size: 10px; text-align: left; }
 .details-toggle:hover { color: var(--ink); }
