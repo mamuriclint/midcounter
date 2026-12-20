@@ -7,7 +7,6 @@ function HeroTile({ hero, small = false }: { hero: Hero; small?: boolean }) {
   return (
     <div className={`${small ? "h-9 w-9 text-[10px]" : "h-12 w-12 text-sm"} hero-tile shrink-0`}>
       {(hero.iconUrl ?? hero.portraitUrl) && <img src={hero.iconUrl ?? hero.portraitUrl ?? undefined} alt={`${hero.name} icon`} onError={(event) => { event.currentTarget.style.display = "none"; }} />}
-      <span>{hero.initials}</span>
     </div>
   );
 }
