@@ -2,8 +2,8 @@ name: Sync MLBB data
 
 on:
   schedule:
-    # Daily 02:00 Asia/Taipei (18:00 UTC)
-    - cron: "0 18 * * *"
+    # Every two weeks: 2nd and 16th, 02:00 Asia/Taipei (18:00 UTC on 1st and 15th)
+    - cron: "0 18 1,15 * *"
   workflow_dispatch:
 
 permissions:
