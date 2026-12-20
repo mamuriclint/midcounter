@@ -4,9 +4,10 @@ import { analyzeCounters, heroes, CURRENT_PATCH, type Hero, type Recommendation 
 import { useTheme } from "@/contexts/ThemeContext";
 
 function HeroTile({ hero, small = false }: { hero: Hero; small?: boolean }) {
+  const [src, setSrc] = useState(hero.iconUrl ?? hero.portraitUrl);
   return (
-    <div className={`${small ? "h-9 w-9 text-[10px]" : "h-12 w-12 text-sm"} hero-tile shrink-0`}>
-      {(hero.iconUrl ?? hero.portraitUrl) && <img src={hero.iconUrl ?? hero.portraitUrl ?? undefined} alt={`${hero.name} icon`} onError={(event) => { event.currentTarget.style.display = "none"; }} />}
+    <div className={`${small ? "h-9 w-9" : "h-12 w-12"} hero-tile shrink-0`}>
+      {src && <img src={src} alt={`${hero.name} icon`} loading="lazy" referrerPolicy="no-referrer" onError={() => { if (src !== hero.portraitUrl) setSrc(hero.portraitUrl); }} />}
     </div>
   );
 }

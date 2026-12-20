@@ -24,6 +24,6 @@ describe("MLBB mid-lane counter scoring", () => {
   it("keeps the curated database internally consistent", () => {
     expect(midLaners.length).toBeGreaterThan(0);
     expect(midLaners.every((hero) => hero.lanes.includes("Mid"))).toBe(true);
-    expect(heroes.every((hero) => hero.id && hero.name && hero.initials)).toBe(true);
+    expect(heroes.every((hero) => hero.id && hero.name && hero.iconUrl)).toBe(true);
   });
 });

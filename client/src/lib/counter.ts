@@ -40,7 +40,6 @@ function fromCatalog(catalog: (typeof catalogHeroes)[number], index: number): He
     role: seed?.role ?? role,
     tags: seed?.tags ?? catalog.specialties.map((tag) => tag.toLowerCase()),
     color: seed?.color ?? palette[index % palette.length],
-    initials: seed?.initials ?? catalog.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase(),
     range: seed?.range ?? (ranged ? 4 : 2),
     burst: seed?.burst ?? Math.max(1, catalog.ratings.offense),
     control: seed?.control ?? Math.max(1, catalog.ratings.abilityEffects),
