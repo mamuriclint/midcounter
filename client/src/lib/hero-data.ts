@@ -1,4 +1,4 @@
-// Generated from MLBBDex public API. Snapshot: 2026-12-20; current official-server patch: 2.2.38.
+// Generated from MLBBDex public API. Snapshot: current sync; current official-server patch: 2.2.38.
 // Source attribution: https://mlbbdex.com/en/api-doc (data source: Mobile Legends Wiki, CC BY-SA).
 export type CatalogHero = {
   id: string; name: string; roles: string[]; lanes: string[]; specialties: string[]; release: string;
@@ -233,7 +233,7 @@ export const catalogHeroes: CatalogHero[] = [
   },
   {
     id: "dori", name: "Dori", roles: ["Mage"], lanes: ["Mid"],
-    iconUrl: "https://mlbbdex.com/visuels/heros/dori/portrait.webp", portraitUrl: "https://mlbbdex.com/visuels/heros/dori/portrait.webp",
+    iconUrl: "https://mlbbdex.com/visuels/heros/dori/icone.webp", portraitUrl: "https://mlbbdex.com/visuels/heros/dori/portrait.webp",
     specialties: ["Poke", "Control"], release: "16 December 2026",
     ratings: { offense: 1, durability: 1, abilityEffects: 1, difficulty: 1 },
     attackType: "", damageType: "", patchVersion: "2.2.38", patchStatus: "New",
@@ -277,7 +277,7 @@ export const catalogHeroes: CatalogHero[] = [
     id: "fanny", name: "Fanny", roles: ["Assassin"], lanes: ["Jungle"],
     iconUrl: "https://mlbbdex.com/visuels/heros/fanny/icone.webp", portraitUrl: "https://mlbbdex.com/visuels/heros/fanny/portrait.webp",
     specialties: ["Chase", "Finisher"], release: "30 September 2016",
-    ratings: { offense: 7, durability: 6, abilityEffects: 0, difficulty: 10 },
+    ratings: { offense: 7, durability: 6, abilityEffects: 5, difficulty: 10 },
     attackType: "", damageType: "", patchVersion: "2.2.38", patchStatus: "No change",
   },
   {
